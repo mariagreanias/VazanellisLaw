@@ -1,0 +1,1207 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & VARIABLES
+   ========================================================================== */
+:root {
+  /* Colors */
+  --navy: #10243d;
+  --navy-2: #183653;
+  --gold: #c6a15c;
+  --gold-light: #e2c98f;
+  --cream: #f6f3ed;
+  --paper: #fffefa;
+  --ink: #202b37;
+  --muted: #687482;
+  --line: #e4dfd5;
+
+  /* Typography */
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+/* ==========================================================================
+   2. RESET & BASE STYLES
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+h1 {
+  max-width: 700px;
+  margin-bottom: 23px;
+  font-size: clamp(2.7rem, 5vw, 4.8rem);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  color: var(--navy);
+  font-size: clamp(2.1rem, 3.4vw, 3.25rem);
+  margin-bottom: 17px;
+}
+
+h1 em,
+h2 em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* ==========================================================================
+   3. REUSABLE LAYOUT, TYPOGRAPHY & BUTTON UTILITIES
+   ========================================================================== */
+.container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 94px 0;
+}
+
+.section-heading {
+  max-width: 620px;
+}
+
+.section-heading.centered {
+  text-align: center;
+  margin: 0 auto 42px;
+}
+
+.section-heading > p:last-child {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 15px;
+  color: #a9813e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.small-disclaimer {
+  margin: 20px 0 0;
+  color: #858b91;
+  font-size: 0.72rem;
+}
+
+.text-link {
+  color: #8a672f;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 21px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-gold {
+  background: var(--gold-light);
+  color: #17283b;
+}
+
+.button-gold:hover {
+  background: #efd9a6;
+}
+
+.button-outline {
+  border-color: #d4bc88;
+  color: white;
+}
+
+.button-outline:hover {
+  background: #ffffff14;
+}
+
+.button-dark {
+  background: var(--navy);
+  color: white;
+  margin-top: 13px;
+}
+
+.button-dark:hover {
+  background: var(--navy-2);
+}
+
+/* ==========================================================================
+   4. ACCESSIBILITY, TOP BAR & HEADER NAVIGATION
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: white;
+  padding: 10px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
+.topline {
+  background: #0b1a2b;
+  color: #d9e0e8;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.topline-inner {
+  min-height: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.topline a strong {
+  color: var(--gold-light);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(16, 36, 61, 0.97);
+  color: white;
+  box-shadow: 0 5px 22px #0b1a2b22;
+}
+
+.nav-wrap {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.15;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font: 600 1.5rem var(--serif);
+  letter-spacing: 0.01em;
+}
+
+.brand-subtitle {
+  color: var(--gold-light);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-top: 6px;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.1vw, 28px);
+  font-size: 0.88rem;
+}
+
+.primary-nav a {
+  color: #edf0f4;
+  transition: color 0.2s;
+}
+
+.primary-nav a:hover {
+  color: var(--gold-light);
+}
+
+.primary-nav .nav-cta {
+  color: var(--navy);
+  background: var(--gold-light);
+  padding: 11px 18px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  margin: 5px;
+  background: white;
+}
+
+/* ==========================================================================
+   5. HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(ellipse at 82% 35%, #34516b 0, transparent 38%),
+    linear-gradient(115deg, #0b1b2d 0%, #142d48 58%, #233e58 100%);
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image:
+    linear-gradient(120deg, transparent 48%, #d2b477 49%, transparent 50%),
+    linear-gradient(30deg, transparent 48%, #d2b477 49%, transparent 50%);
+  background-size: 95px 95px;
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+  padding-top: 84px;
+  padding-bottom: 65px;
+}
+
+.hero .eyebrow {
+  color: var(--gold-light);
+}
+
+.hero-lede {
+  max-width: 580px;
+  color: #d7e0e9;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.hero-note {
+  color: #b7c4d0;
+  font-size: 0.78rem;
+  margin: 17px 0 0;
+}
+
+/* Hero Visual & Portrait Placeholder */
+.hero-visual {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-placeholder {
+  width: min(100%, 390px);
+  height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d6c08e88;
+  background: linear-gradient(145deg, #29445c, #0b1b2d);
+  box-shadow: 22px 22px 0 #c6a15c2b;
+  text-align: center;
+}
+
+.portrait-initials {
+  display: grid;
+  place-items: center;
+  width: 126px;
+  height: 126px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-light);
+  font: 3rem var(--serif);
+  margin-bottom: 22px;
+}
+
+.portrait-placeholder p {
+  font: 1.45rem var(--serif);
+  margin-bottom: 4px;
+}
+
+.portrait-placeholder span {
+  max-width: 230px;
+  color: #b9c4cf;
+  font-size: 0.72rem;
+}
+
+.visual-caption {
+  position: absolute;
+  bottom: 22px;
+  left: -25px;
+  width: 270px;
+  padding: 16px 19px;
+  background: var(--paper);
+  color: var(--navy);
+  box-shadow: 0 12px 30px #0003;
+  font: 0.9rem/1.5 var(--serif);
+}
+
+.caption-mark {
+  color: var(--gold);
+  font: 2rem var(--serif);
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.hero-bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 0 0 25px;
+  color: #d4dce5;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.67rem;
+}
+
+.hero-bottom i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ==========================================================================
+   6. PRACTICE AREAS & DETAIL MODAL
+   ========================================================================== */
+.practice-section {
+  background: var(--cream);
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.practice-card {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 24px 21px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.practice-card:hover,
+.practice-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 25px #17283b12;
+  outline: none;
+}
+
+.practice-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 16px;
+  color: var(--gold);
+  background: #f5efe2;
+  border-radius: 50%;
+  font-size: 1.4rem;
+}
+
+.practice-card strong {
+  color: var(--navy);
+  font: 600 1.18rem var(--serif);
+  margin-bottom: 7px;
+}
+
+.practice-card > span:not(.practice-icon) {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.practice-card b {
+  margin-top: auto;
+  padding-top: 17px;
+  color: #9a7438;
+  font-size: 0.75rem;
+}
+
+/* Practice Modal */
+.practice-modal[hidden] {
+  display: none;
+}
+
+.practice-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.practice-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 18, 31, 0.72);
+  backdrop-filter: blur(4px);
+  animation: modal-fade-in 0.2s ease both;
+}
+
+.practice-modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  padding: 42px 44px 38px;
+  background: var(--paper);
+  border-top: 4px solid var(--gold);
+  border-radius: 5px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+  animation: modal-rise-in 0.24s ease both;
+  outline: none;
+}
+
+.practice-modal-panel h3 {
+  padding-right: 24px;
+  margin-bottom: 12px;
+  color: var(--navy);
+  font: 600 1.8rem/1.2 var(--serif);
+}
+
+.practice-modal-panel p:not(.eyebrow) {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+.detail-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1eee7;
+  color: var(--navy);
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.detail-close:hover {
+  background: #e8dfcd;
+  transform: rotate(90deg);
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-rise-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   7. ABOUT & CREDENTIALS SECTION
+   ========================================================================== */
+.about-section {
+  background: var(--paper);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.1fr 0.85fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.about-art {
+  min-height: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: linear-gradient(145deg, #24425d, #0c1e31);
+  text-align: center;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font: 4rem var(--serif);
+  color: var(--gold-light);
+  margin-bottom: 24px;
+}
+
+.monogram span {
+  color: white;
+}
+
+.about-art p {
+  font: 1.3rem var(--serif);
+  margin-bottom: 2px;
+}
+
+.about-art small {
+  color: var(--gold-light);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.65rem;
+}
+
+.about-copy h2 {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.body-copy {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.credentials {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+
+.credentials h3 {
+  color: var(--navy);
+  font: 600 1.25rem var(--serif);
+  margin-bottom: 21px;
+}
+
+.credential {
+  display: flex;
+  gap: 13px;
+  margin: 17px 0;
+}
+
+.credential > span {
+  color: var(--gold);
+  font: 1rem var(--serif);
+}
+
+.credential p {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.credential strong {
+  color: var(--navy);
+  font-size: 0.87rem;
+}
+
+/* ==========================================================================
+   8. WHY CHOOSE US SECTION
+   ========================================================================== */
+.why-section {
+  background: #f0ede6;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 90px;
+}
+
+.why-points article {
+  display: flex;
+  gap: 23px;
+  padding: 0 0 23px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid #dcd6ca;
+}
+
+.why-points article:last-child {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.why-points article > span {
+  color: var(--gold);
+  font: 1.3rem var(--serif);
+}
+
+.why-points h3 {
+  color: var(--navy);
+  font: 600 1.2rem var(--serif);
+  margin-bottom: 5px;
+}
+
+.why-points p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.87rem;
+}
+
+/* ==========================================================================
+   9. FAQ ACCORDION SECTION
+   ========================================================================== */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 85px;
+}
+
+.faq-grid .section-heading p:last-child {
+  color: var(--muted);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  text-align: left;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-question span {
+  color: var(--gold);
+  font-size: 1.4rem;
+  transition: transform 0.2s;
+}
+
+.faq-question[aria-expanded="true"] span {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.faq-answer p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.faq-item.open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-item.open .faq-answer p {
+  padding: 0 30px 20px 0;
+}
+
+/* ==========================================================================
+   10. CONTACT & CONSULTATION FORM SECTION
+   ========================================================================== */
+.contact-section {
+  background: var(--navy);
+  color: white;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 90px;
+  align-items: start;
+}
+
+.contact-copy .eyebrow {
+  color: var(--gold-light);
+}
+
+.contact-copy h2 {
+  color: white;
+}
+
+.contact-copy > p:not(.eyebrow):not(.small-disclaimer) {
+  color: #c7d0da;
+  max-width: 420px;
+}
+
+.contact-phone {
+  display: inline-block;
+  margin: 18px 0 12px;
+  color: var(--gold-light);
+  font: 600 1.55rem var(--serif);
+}
+
+.location-label {
+  color: white;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.contact-copy .small-disclaimer {
+  color: #aebbc8;
+}
+
+.contact-form {
+  padding: 34px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 50px #0002;
+}
+
+.contact-form h3 {
+  color: var(--navy);
+  font: 600 1.7rem var(--serif);
+  margin-bottom: 6px;
+}
+
+.contact-form > p {
+  color: var(--muted);
+  font-size: 0.83rem;
+  margin-bottom: 20px;
+}
+
+.contact-form label {
+  display: block;
+  margin: 13px 0 6px;
+  color: var(--navy);
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.contact-form label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.contact-form input:not([type=checkbox]),
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #dcd8d0;
+  border-radius: 2px;
+  background: white;
+  padding: 11px 12px;
+  color: var(--ink);
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #c6a15c20;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form .consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.consent input {
+  margin-top: 4px;
+  accent-color: var(--navy);
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 10px;
+  border: 0;
+}
+
+.contact-form small {
+  display: block;
+  margin-top: 13px;
+  color: #838b93;
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.form-status {
+  min-height: 20px;
+  margin-top: 8px;
+  color: #315c43;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   11. FOOTER & MOBILE STICKY BAR
+   ========================================================================== */
+.site-footer {
+  background: #091827;
+  color: #d4dce4;
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 35px;
+  padding-bottom: 30px;
+}
+
+.footer-main p {
+  color: #aab7c4;
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.footer-main > a:last-child {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.footer-brand .brand-name {
+  color: white;
+  font-size: 1.2rem;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 16px;
+  padding-bottom: 22px;
+  color: #8997a5;
+  font-size: 0.68rem;
+}
+
+.mobile-call {
+  display: none;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE MEDIA QUERIES & ACCESSIBILITY PREFERENCES
+   ========================================================================== */
+
+/* Tablet (<= 950px) */
+@media (max-width: 950px) {
+  .primary-nav {
+    gap: 13px;
+    font-size: 0.8rem;
+  }
+
+  .hero-grid {
+    gap: 35px;
+  }
+
+  .practice-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .credentials {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 22px 0 0;
+  }
+
+  .credentials h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .credential {
+    margin: 0;
+  }
+}
+
+/* Mobile (<= 720px) */
+@media (max-width: 720px) {
+  .container {
+    width: min(100% - 34px, 560px);
+  }
+
+  .topline-inner {
+    min-height: 34px;
+    font-size: 0.68rem;
+  }
+
+  .nav-wrap {
+    min-height: 72px;
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .primary-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 22px 18px;
+    background: var(--navy);
+    box-shadow: 0 12px 18px #0002;
+  }
+
+  .primary-nav.open {
+    display: flex;
+  }
+
+  .primary-nav a {
+    padding: 12px 3px;
+    border-bottom: 1px solid #ffffff18;
+  }
+
+  .primary-nav .nav-cta {
+    margin-top: 10px;
+    text-align: center;
+    border: 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    padding-top: 62px;
+    padding-bottom: 35px;
+  }
+
+  h1 {
+    font-size: clamp(2.55rem, 11vw, 4rem);
+  }
+
+  .hero-visual {
+    min-height: 330px;
+    margin: 5px 12px 20px;
+  }
+
+  .portrait-placeholder {
+    height: 320px;
+  }
+
+  .visual-caption {
+    left: -12px;
+    bottom: -10px;
+  }
+
+  .hero-bottom {
+    padding-bottom: 22px;
+    font-size: 0.58rem;
+    gap: 10px;
+  }
+
+  .section {
+    padding: 68px 0;
+  }
+
+  .practice-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .practice-card {
+    min-height: 205px;
+    padding: 18px 15px;
+  }
+
+  .practice-card strong {
+    font-size: 1.03rem;
+  }
+
+  .about-grid,
+  .why-grid,
+  .faq-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-art {
+    min-height: 290px;
+  }
+
+  .credentials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .why-grid {
+    gap: 22px;
+  }
+
+  .contact-grid {
+    gap: 25px;
+  }
+
+  .contact-form {
+    padding: 25px 20px;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-main {
+    gap: 13px;
+  }
+
+  .mobile-call {
+    display: block;
+    position: fixed;
+    z-index: 45;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 9px 15px calc(9px + env(safe-area-inset-bottom));
+    background: var(--gold-light);
+    text-align: center;
+    box-shadow: 0 -5px 18px #0002;
+  }
+
+  .mobile-call a {
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  body {
+    padding-bottom: 53px;
+  }
+}
+
+/* Small Mobile Modal (<= 520px) */
+@media (max-width: 520px) {
+  .practice-modal {
+    padding: 16px;
+  }
+
+  .practice-modal-panel {
+    padding: 38px 24px 28px;
+  }
+
+  .practice-modal-panel h3 {
+    font-size: 1.55rem;
+  }
+}
+
+/* Extra Small Mobile (<= 390px) */
+@media (max-width: 390px) {
+  .topline-inner span {
+    display: none;
+  }
+
+  .topline-inner {
+    justify-content: center;
+  }
+
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-card {
+    min-height: 170px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .practice-modal-backdrop,
+  .practice-modal-panel {
+    animation: none;
+  }
+}

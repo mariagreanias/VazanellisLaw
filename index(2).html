@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================================================
+     HEAD & METADATA
+     ========================================================================== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="John M. Vazanellis, Attorney at Law. Legal representation in Northwest Indiana. Contact the office to discuss your legal matter.">
+  <title>John M. Vazanellis | Attorney at Law</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles & Scripts -->
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Accessibility Skip Link -->
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==========================================================================
+       TOP BAR & SITE HEADER / NAVIGATION
+       ========================================================================== -->
+  <div class="topline">
+    <div class="container topline-inner">
+      <span>Serving Northwest Indiana</span>
+      <a href="tel:+12197123706">Call the office: <strong>219-712-3706</strong></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+     
+      <!-- Brand / Logo -->
+
+      <a class="brand" href="#home" aria-label="John M. Vazanellis home">
+        <span class="brand-name">John M. Vazanellis</span>
+        <span class="brand-subtitle">Attorney at Law</span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Primary Navigation Links -->
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#practice">Practice Areas</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN CONTENT
+       ========================================================================== -->
+  <main id="main">
+
+    <!-- ------------------------------------------------------------------------
+         SECTION 1: HERO BANNER
+         ------------------------------------------------------------------------ -->
+    <section class="hero" id="home">
+      <div class="hero-pattern"></div>
+
+      <div class="container hero-grid">
+       
+        <!-- Hero Text & CTAs -->
+
+        <div class="hero-copy">
+          <p class="eyebrow">Legal representation in Northwest Indiana</p>
+          <h1>Experienced counsel.<br><em>Personal attention.</em></h1>
+          <p class="hero-lede">Clear guidance and thoughtful representation when a legal matter affects your life, your family, or your future.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="tel:+12197123706">Call 219-712-3706</a>
+            <a class="button button-outline" href="#contact">Request a consultation</a>
+          </div>
+          <p class="hero-note">Start with a conversation about your situation and possible next steps.</p>
+        </div>
+
+        <!-- Hero Visual / Portrait Placeholder -->
+
+        <div class="hero-visual" aria-label="Attorney portrait placeholder">
+          <div class="portrait-placeholder">
+            <div class="portrait-initials">JV</div>
+            <p>Attorney portrait</p>
+          </div>
+          <div class="visual-caption">
+            <span class="caption-mark">“</span>
+            <span>Focused on understanding your needs and explaining your options.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Bottom Pillars -->
+
+      <div class="hero-bottom container">
+        <span>Professional</span><i></i><span>Approachable</span><i></i><span>Client-focused</span>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         SECTION 2: AREAS OF PRACTICE (CARDS + DETAIL MODAL)
+         ------------------------------------------------------------------------ -->
+    <section class="practice-section section" id="practice">
+      <div class="container">
+        <div class="section-heading centered">
+          <p class="eyebrow">How we may be able to help</p>
+          <h2>Areas of Practice</h2>
+          <p>Explore the legal matters the office handles. Select a topic to see a brief overview.</p>
+        </div>
+
+        <!-- Practice Cards Grid (Linked to practiceContent in script.js) -->
+        <div class="practice-grid">
+          <button class="practice-card" data-practice="criminal">
+            <span class="practice-icon">⚖</span>
+            <strong>Criminal Defense</strong>
+            <span>Representation for criminal charges and investigations.</span>
+            <b>Learn more ↗</b>
+          </button>
+
+          <button class="practice-card" data-practice="dui">
+            <span class="practice-icon">⌁</span>
+            <strong>DUI / Drunk Driving</strong>
+            <span>Guidance after a DUI allegation or license issue.</span>
+            <b>Learn more ↗</b>
+          </button>
+
+          <button class="practice-card" data-practice="family">
+            <span class="practice-icon">◇</span>
+            <strong>Family Law</strong>
+            <span>Help navigating divorce, custody, and family matters.</span>
+            <b>Learn more ↗</b>
+          </button>
+
+          <button class="practice-card" data-practice="injury">
+            <span class="practice-icon">✚</span>
+            <strong>Personal Injury</strong>
+            <span>Legal guidance following an accident or injury.</span>
+            <b>Learn more ↗</b>
+          </button>
+
+          <button class="practice-card" data-practice="expungement">
+            <span class="practice-icon">▤</span>
+            <strong>Expungements</strong>
+            <span>Information about eligibility to clear or seal records.</span>
+            <b>Learn more ↗</b>
+          </button>
+
+          <button class="practice-card" data-practice="traffic">
+            <span class="practice-icon">⌖</span>
+            <strong>Traffic & License Issues</strong>
+            <span>Help understanding traffic citations and driving privileges.</span>
+            <b>Learn more ↗</b>
+          </button>
+
+          <button class="practice-card" data-practice="estate">
+            <span class="practice-icon">⌂</span>
+            <strong>Estate Planning</strong>
+            <span>Planning tools such as wills and trusts.</span>
+            <b>Learn more ↗</b>
+          </button>
+        </div>
+
+        <!-- Practice Area Modal Dialog -->
+        <div class="practice-modal" id="practice-modal" hidden>
+          <div class="practice-modal-backdrop" data-modal-close></div>
+          <section class="practice-modal-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-describedby="detail-copy" tabindex="-1">
+            <button class="detail-close" type="button" aria-label="Close practice area details" data-modal-close>×</button>
+            <p class="eyebrow">Practice area overview</p>
+            <h3 id="detail-title"></h3>
+            <p id="detail-copy"></p>
+            <a class="text-link" id="practice-contact-link" href="#contact">Discuss your situation →</a>
+          </section>
+        </div>
+
+        <p class="small-disclaimer">Practice areas shown are a starting point. Contact the office to confirm whether a particular matter is handled.</p>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         SECTION 3: ABOUT THE ATTORNEY & CREDENTIALS
+         ------------------------------------------------------------------------ -->
+    <section class="about-section section" id="about">
+      <div class="container about-grid">
+        <!-- Monogram Graphic -->
+        <div class="about-art">
+          <div class="monogram">J<span>V</span></div>
+          <p>John M. Vazanellis</p>
+          <small>Attorney at Law</small>
+        </div>
+
+        <!-- Bio Copy -->
+        <div class="about-copy">
+          <p class="eyebrow">Meet your attorney</p>
+          <h2>Experience matters.<br><em>So does listening.</em></h2>
+          <p class="body-copy">Choosing an attorney is an important decision. The goal of this office is to help clients understand the process, make informed decisions, and feel heard throughout their legal matter.</p>
+          <p class="body-copy">Use this section to introduce the attorney’s background, approach to client service, education, bar admissions, and relevant professional experience.</p>
+          <a class="button button-dark" href="#contact">Get in touch</a>
+        </div>
+
+        <!-- Credentials Sidebar -->
+        <aside class="credentials">
+          <h3>Professional background</h3>
+          <div class="credential"><span>01</span><p><strong>Education</strong><br>Add verified law school and undergraduate details.</p></div>
+          <div class="credential"><span>02</span><p><strong>Admissions</strong><br>List current state and court admissions.</p></div>
+          <div class="credential"><span>03</span><p><strong>Experience</strong><br>Add verified legal and professional experience.</p></div>
+          <div class="credential"><span>04</span><p><strong>Languages</strong><br>List languages spoken, if applicable.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         SECTION 4: WHY CHOOSE US (PROCESS STEPS)
+         ------------------------------------------------------------------------ -->
+    <section class="why-section section" id="why-us">
+      <div class="container why-grid">
+        <div>
+          <p class="eyebrow">A clear path forward</p>
+          <h2>Guidance through<br><em>the next steps.</em></h2>
+        </div>
+
+        <div class="why-points">
+          <article>
+            <span>01</span>
+            <div>
+              <h3>Start with a conversation</h3>
+              <p>Share the general nature of your legal concern and ask how the office may be able to assist.</p>
+            </div>
+          </article>
+
+          <article>
+            <span>02</span>
+            <div>
+              <h3>Understand your options</h3>
+              <p>Get a clearer explanation of possible next steps, timing, and what information may be needed.</p>
+            </div>
+          </article>
+
+          <article>
+            <span>03</span>
+            <div>
+              <h3>Make an informed decision</h3>
+              <p>Decide how you would like to proceed after discussing representation and the terms of engagement.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         SECTION 5: FREQUENTLY ASKED QUESTIONS (ACCORDION)
+         ------------------------------------------------------------------------ -->
+    <section class="faq-section section" id="faq">
+      <div class="container faq-grid">
+        <div class="section-heading">
+          <p class="eyebrow">Helpful information</p>
+          <h2>Frequently asked questions</h2>
+          <p>General answers to common questions. Every legal matter is different.</p>
+        </div>
+
+        <div class="accordion">
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">What should I bring to an initial consultation?<span>+</span></button>
+            <div class="faq-answer">
+              <p>Bring any documents relevant to the matter, such as notices, court papers, correspondence, or a timeline of important events. Avoid sending confidential details through an unsecured form.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">Does submitting this form make me a client?<span>+</span></button>
+            <div class="faq-answer">
+              <p>No. Contacting the office or submitting a form does not create an attorney-client relationship. Representation begins only after the office confirms acceptance and the required agreement is completed.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">How quickly will someone respond?<span>+</span></button>
+            <div class="faq-answer">
+              <p>Add the office’s actual response-time expectations here. If you have an urgent court deadline, call the office rather than relying on a website form.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">Do you handle cases outside Northwest Indiana?<span>+</span></button>
+            <div class="faq-answer">
+              <p>Service areas and court admissions should be confirmed directly with the office before relying on this information.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         SECTION 6: CONTACT & CONSULTATION FORM
+         ------------------------------------------------------------------------ -->
+    <section class="contact-section section" id="contact">
+      <div class="container contact-grid">
+        <!-- Direct Contact Info -->
+        <div class="contact-copy">
+          <p class="eyebrow">Take the first step</p>
+          <h2>Let's discuss<br><em>how we can help.</em></h2>
+          <p>Contact the office to ask about scheduling a consultation and whether your legal matter is a fit for the practice.</p>
+          <a class="contact-phone" href="tel:+12197123706">☎ &nbsp;219-712-3706</a>
+          <p class="location-label">Northwest Indiana</p>
+          <p class="small-disclaimer">Confirm the current office address and hours before publishing them here.</p>
+        </div>
+
+        <!-- Consultation Request Form -->
+        <form class="contact-form" id="contact-form">
+          <h3>Request a consultation</h3>
+          <p>Complete the form and the office can follow up using your preferred contact method.</p>
+
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required placeholder="Full name">
+
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="(000) 000-0000">
+
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+
+          <label for="matter">Type of legal matter</label>
+          <select id="matter" name="matter" required>
+            <option value="">Select a topic</option>
+            <option>Criminal Defense</option>
+            <option>DUI / Drunk Driving</option>
+            <option>Family Law</option>
+            <option>Personal Injury</option>
+            <option>Expungement</option>
+            <option>Traffic / License</option>
+            <option>Estate Planning</option>
+            <option>Other</option>
+          </select>
+
+          <label for="message">Brief message <span>(do not include confidential details)</span></label>
+          <textarea id="message" name="message" rows="3" placeholder="A short, general description of what you need help with"></textarea>
+
+          <label class="consent">
+            <input type="checkbox" required>
+            <span>I understand that submitting this form does not create an attorney-client relationship.</span>
+          </label>
+
+          <button class="button button-gold submit-button" type="submit">Prepare inquiry</button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          <small>Demo form: it does not send or store information. Connect it to a secure, approved form service before launch.</small>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER & STICKY MOBILE CALL BAR
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-name">John M. Vazanellis</span>
+        <span class="brand-subtitle">Attorney at Law</span>
+      </a>
+      <p>Thoughtful legal guidance in Northwest Indiana.</p>
+      <a href="tel:+12197123706">219-712-3706</a>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> John M. Vazanellis. All rights reserved.</span>
+      <span>Attorney advertising. This website is for general information only.</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Call Bar -->
+  <div class="mobile-call">
+    <a href="tel:+12197123706">☎ Call 219-712-3706</a>
+  </div>
+</body>
+</html>
